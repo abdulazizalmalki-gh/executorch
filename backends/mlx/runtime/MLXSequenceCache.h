@@ -217,7 +217,12 @@ class Storage {
     slots_ = static_cast<int>(slots);
     initial_slots_ = ring_ ? slots_ : std::min(cfg.initial_capacity, slots_);
     check_allocation_bounded(
-        {1, heads_, slots_, head_dim_}, dtype_, "sequence storage");
+        {1, heads_, slots_, head_dim_},
+        dtype_,
+        "sequence storage (K or V)",
+        ring_ ? ""
+              : "; muse-inference: reduce --context or --concurrency "
+                "(or --prefix-cache-entries if enabled)");
   }
 
   int capacity() const {
